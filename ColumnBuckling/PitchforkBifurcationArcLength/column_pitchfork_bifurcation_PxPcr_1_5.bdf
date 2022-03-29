@@ -19,11 +19,19 @@ SUBCASE 2
     LOAD = 6
     SUBTITLE = Remove transverse load
 SUBCASE 3
-    LOAD = 8
-    SUBTITLE = Remove compression load
+    LOAD = 9
+    SUBTITLE = Apply transverse load in opposite direction
 SUBCASE 4
     LOAD = 6
-    SUBTITLE = Applly compression load
+    SUBTITLE = Remove transverse load
+SUBCASE 5
+    LOAD = 8
+    NLPARM = 2
+    SUBTITLE = Remove compression load
+SUBCASE 6
+    LOAD = 9
+    NLPARM = 2
+    SUBTITLE = Apply combined compression and negative transverse load
 BEGIN BULK
 $PARAMS
 PARAM     LGDISP       1
@@ -882,10 +890,14 @@ $LOADS
 LOAD           6      1.      1.       4
 LOAD           7      1.      1.       4      1.       5
 LOAD           8      1.      0.       4
-FORCE          4     421        100058.5     -1.      0.      0.
+LOAD           9      1.      1.       4   -100.       5
+FORCE          4     421        136443.4     -1.      0.      0.
 FORCE          5     211        909.6229      0.      1.      0.
 $DYNAMIC
 NLPARM         1     100            ITER       1              PV     YES
+                    .001
+              10
+NLPARM         2     100            ITER       1              PV     YES
                     .001
               10
 NLPCI          1    CRIS     .01     1.1      0.               5    2000
