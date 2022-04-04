@@ -13,14 +13,14 @@ NLPARM = 1
 OLOAD(PLOT) = ALL
 SPC = 3
 SUBCASE 1
-    LOAD = 6
+    LOAD = 4
     SUBTITLE = Apply compression load
 SUBCASE 2
     LOAD = 7
     SUBTITLE = Add transverse load
 SUBCASE 3
     LOAD = 9
-    SUBTITLE = Remove transverse load
+    SUBTITLE = Add transverse load in opposite direction
 BEGIN BULK
 $PARAMS
 PARAM     LGDISP       1

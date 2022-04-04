@@ -1,8 +1,6 @@
 # Import packages
 from pyNastran.bdf.bdf import BDF
 import numpy as np
-import os
-import time
 
 
 # Function to create the base model of a column with constant cross-sectional properties
@@ -61,21 +59,3 @@ def create_column_base_model(young_modulus, poisson_ratio, density, diameter, le
 
     # Return BDF object
     return base_model
-
-
-# Function to wait the Nastran analyis to finish
-def wait_nastran(analysis_directory):
-    # Wait for the analysis to start (when bat file appears)
-    while not any([file.endswith('.bat') for file in os.listdir(analysis_directory)]):
-        time.sleep(0.1)
-    # Wait for the analysis to finish (when bat file disappears)
-    while any([file.endswith('.bat') for file in os.listdir(analysis_directory)]):
-        time.sleep(0.1)
-
-
-# Function to define a subcase
-def create_column_subcase(model, subcase_id, subtitle, load_sid, force_sids, scale_factors):
-    model.create_subcases(subcase_id)
-    model.case_control_deck.subcases[subcase_id].add('SUBTITLE', subtitle, [], 'STRING-type')
-    model.add_load(load_sid, 1., scale_factors, force_sids)
-    model.case_control_deck.subcases[subcase_id].add_integer_type('LOAD', load_sid)
