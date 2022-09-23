@@ -12,17 +12,14 @@ ECHO = NONE
 NLPARM = 1
 OLOAD(PLOT) = ALL
 SPC = 3
-TITLE = Nonlinear buckling analysis of a column
 SUBCASE 1
-    LOAD = 5
-    METHOD = 6
-    SUBTITLE = Application of compression load
+    LOAD = 4
+    METHOD = 5
 BEGIN BULK
 $PARAMS
 PARAM     BUCKLE       2
 PARAM     LGDISP       1
 PARAM       POST       1
-PARAM   PRTMAXIM     YES
 $NODES
 GRDSET                                                       345
 GRID           1              0.      0.      0.
@@ -873,14 +870,13 @@ PBEAML         1       1             ROD
 $MATERIALS
 MAT1           1 207000.              .3  .00078
 $LOADS
-LOAD           5      1.      1.       4
 FORCE          4     421        90577.69     -1.      0.      0.
 $DYNAMIC
-EIGB           6     INV  -1.-10   1.+10       1
-NLPARM         1     100            ITER       1              PV     YES
-                    .001
+EIGB           5     INV  -1.-10   1.+10       1
+NLPARM         1     100            ITER       1             PUV     YES
+            .001    .001
               10
-NLPCI          1    CRIS     .01     1.1      0.               5    2000
+NLPCI          1    CRIS     .01     1.1      0.               5    1000
 $SPCs
 SPCADD         3       1       2
 SPC1           1      12       1
