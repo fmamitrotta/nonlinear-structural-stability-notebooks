@@ -6,6 +6,7 @@ from pyNastran.op2.op2 import OP2
 import numpy as np
 import re
 from typing import List
+import parse
 
 
 def wait_nastran(directory_path: str):
@@ -86,7 +87,7 @@ def read_load_displacement_history_from_op2(op2_object: OP2, displacement_node_i
         # Save loads summation of current subcase
         loads[subcase_id] = np.apply_along_axis(np.sum, 1, op2_object.load_vectors[subcase_id].data[:, :, 0:3])
         # Save displacements of indicated node id and current subcase
-        displacements[subcase_id] = op2_object.displacements[subcase_id].data[:, displacement_node_id-1, :]
+        displacements[subcase_id] = op2_object.displacements[subcase_id].data[:, displacement_node_id - 1, :]
     # Return output data
     return load_steps, loads, displacements
 
@@ -108,8 +109,8 @@ def read_nonlinear_buckling_load_from_f06(f06_filepath: str, op2_object: OP2) ->
                      greater than unity
     """
     # Read critical buckling factor ALPHA for each subcase
-    alphas = []
-    regexp = re.compile('-? *[0-9]+\.?[0-9]*(?:[Ee] *[-+]? *[0-9]+)?')
+    alphas = []  # empty list of critical buckling factors
+    regexp = re.compile('-? *[0-9]+.?[0-9]*(?:[Ee] *[-+]? *[0-9]+)?')  # compiled regular expression pattern
     with open(f06_filepath) as f06_file:
         for line in f06_file:
             if 'ALPHA' in line:
@@ -120,20 +121,46 @@ def read_nonlinear_buckling_load_from_f06(f06_filepath: str, op2_object: OP2) ->
     # Initialize final load of previous subcase
     final_load_previous_subcase = 0
     # Initialize list of nonlinear buckling loads
-    nonlinear_buckling_loads = [None]*len(alphas)
+    nonlinear_buckling_loads = [None] * len(alphas)
     # Iterate through the valid subcases
     for i, subcase_id in enumerate(valid_subcase_ids):
         # Find final applied load of current subcase
-        final_load = np.linalg.norm(np.apply_along_axis(np.sum, 0, op2_object.load_vectors[subcase_id].data[-1, :, 0:3]))
+        final_load = np.linalg.norm(
+            np.apply_along_axis(np.sum, 0, op2_object.load_vectors[subcase_id].data[-1, :, 0:3]))
         # Find incremental load applied in current subcase with respect to previous subcase
-        applied_load = final_load-final_load_previous_subcase
+        applied_load = final_load - final_load_previous_subcase
         # Store load steps of current subcase
         load_steps = op2_object.load_vectors[subcase_id].lftsfqs
         # Find last load increment of current subcase
-        last_load_increment = applied_load*(load_steps[-1]-load_steps[-2])
+        last_load_increment = applied_load * (load_steps[-1] - load_steps[-2])
         # Calculate nonlinear buckling load as P+DeltaP*ALPHA
-        nonlinear_buckling_loads[i] = final_load+last_load_increment*alphas[i]
+        nonlinear_buckling_loads[i] = final_load + last_load_increment * alphas[i]
         # Update final load of previous subcase
         final_load_previous_subcase = final_load
     # Return lists of nonlinear buckling loads and critical buckling factors
     return nonlinear_buckling_loads, alphas
+
+
+def read_kllrh_lowest_eigenvalues_from_f06(f06_filepath: str) -> List[float]:
+    """
+    Return a list with the lowest eigenvalue of the matrix KLLRH (tangent stiffness matrix) for each load increment
+    reading a f06 file resulting from a nonlinear analysis run with a proper DMAP.
+
+            Parameters:
+                    f06_filepath (str): string with path to .f06 file
+
+            Returns:
+                    lowest_eigenvalues (List[float]): list of the lowest eigenvalue of KLLRH matrices
+    """
+    # Initialize list of the lowest eigenvalues
+    lowest_eigenvalues = []
+    # Compile a regular expression pattern to read eigenvalue in f06 file
+    regexp = re.compile('-? *[0-9]+.?[0-9]*(?:[Ee] *[-+]? *[0-9]+)?')
+    # Open file and look for matching pattern line by line
+    with open(f06_filepath) as f06_file:
+        for line in f06_file:
+            # When matching pattern is found, read lowest eigenvalue
+            if 'KLLRH LOWEST EIGENVALUE' in line:
+                lowest_eigenvalues.append(float(re.findall(regexp, line)[0]))
+    # Return list of the lowest eigenvalues
+    return lowest_eigenvalues
