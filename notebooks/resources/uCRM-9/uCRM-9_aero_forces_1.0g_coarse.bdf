@@ -1,6 +1,5 @@
 $ This file includes the aerodynamic forces for the cruise condition of the uCRM-9
 $ run on the coarse grid.
-$ Source: https://data.mendeley.com/datasets/gpk4zn73xn/1
 FORCE          1     343       0      1.      0.-235.554      0.
 FORCE          1    4008       0      1.3.590559-3.064086.150286
 FORCE          1     342       0      1.      0.-338.133      0.
