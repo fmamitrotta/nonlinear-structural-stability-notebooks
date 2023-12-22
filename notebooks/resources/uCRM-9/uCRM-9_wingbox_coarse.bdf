@@ -1,7 +1,6 @@
 $ This file includes the nodes, elements, and material properties for the uCRM-9
 $ wingbox on the coarse grid. The stiffeners in this model are not model explicitly,
 $ but instead their effect is smeared into the thickness of the wingbox panels.
-$ Source: https://data.mendeley.com/datasets/gpk4zn73xn/1
 GRID*                  1               0    33.145702360    12.059602740*      1
 *      1     4.621932983               0                               0        
 GRID*                  2               0    33.145702360    12.059602740*      2
