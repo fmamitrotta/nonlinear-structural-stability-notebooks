@@ -1,0 +1,12 @@
+# Normalize line endings to LF in the repository
+* text=auto eol=lf
+*.ipynb text eol=lf
+
+# Binary files: never convert
+*.op2 binary
+*.igs binary
+*.png binary
+*.jpg binary
+*.exe binary
+*.pdf binary
+*.sql binary
