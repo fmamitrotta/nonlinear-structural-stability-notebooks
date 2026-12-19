@@ -14,3 +14,5 @@ To use results stored elsewhere (e.g. on another disk or a synced cloud folder),
 export NLSTAB_ANALYSES_DIR=/path/to/analyses          # Linux/macOS
 setx NLSTAB_ANALYSES_DIR "C:\path\to\analyses"         # Windows
 ```
+
+Note: when Nastran is actually run (`run_flag=True`), the decks written by some PhD-log notebooks (01, 06, 07, 08, 12, 00, 17 and the Pazy wing side study) include DMAP or model files through paths relative to `analyses/<analysis_name>/`. Re-running those analyses therefore requires the default location of this folder; reading existing results works from any location.
