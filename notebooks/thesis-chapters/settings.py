@@ -42,3 +42,6 @@ SECOND_SUBCASE_ID = 2
 # Component index
 X_INDEX = 0
 Z_INDEX = 2
+
+# Optimization settings
+OPTIMIZER_TOLERANCE = 1e-3

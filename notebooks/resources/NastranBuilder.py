@@ -333,20 +333,19 @@ class NastranFunctions(om.ExplicitComponent):
             )  # nan values are discarded
 
             # Read nonlinear von Mises stresses and aggregate with KS function
-            first_subcase_key = next(iter(self.solver.op2.nonlinear_cquad4_stress))
-            stresses = self.solver.op2.nonlinear_cquad4_stress[first_subcase_key].data[
-                -1, :, 5
-            ]  # von Mises stress is in the 6th column of the stress array
-            outputs["ks_stress"] = compute_ks_function(
-                stresses, upper=inputs["yield_strength"]
-            )  # von Mises stress must be less than yield stress for the material not to yield
-
+            last_subcase_key = list(self.solver.op2.nonlinear_cquad4_stress)[-1]
+            stresses = self.solver.op2.nonlinear_cquad4_stress[
+                last_subcase_key].data[-1, :, 5]  # von Mises stress is in the 6th column of the stress array
+            outputs['ks_stress'] = compute_ks_function(
+                stresses, upper=inputs['yield_strength'])  # von Mises stress must be less than yield stress for the material not to yield
+            
             # Output final load step
-            load_steps, _, _ = pynastran_utils.read_load_displacement_history_from_op2(
-                op2=self.solver.op2
-            )
-            outputs["load_factor"] = load_steps[first_subcase_key][-1]
-
+            load_steps, _, _ =\
+                pynastran_utils.read_load_displacement_history_from_op2(
+                    op2=self.solver.op2)
+            last_subcase_key = list(load_steps)[-1]
+            outputs['load_factor'] = load_steps[last_subcase_key][-1] - (len(load_steps) - 1)
+            
         # Calculate output functions for SOL 144
         elif self.solver.bdf.sol == 144:
             # Read total normal force from f06 file
