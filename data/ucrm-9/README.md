@@ -1,13 +1,18 @@
-# uCRM-9 Model Files
+# uCRM-9 model files
 
-This directory contains two files from the uCRM-9 dataset:
-- `uCRM-9_aero_forces_1.0g_coarse.bdf` - Aerodynamic forces data
-- `uCRM-9_wingbox_coarse.bdf` - Wingbox structural model
+Two files from the undeflected Common Research Model (uCRM) dataset, used by the uCRM-9 notebooks in `notebooks/phd-log/` (00 and 17).
 
-## Data Source and Attribution
+| File | Content | Changes |
+|---|---|---|
+| `uCRM-9_wingbox_coarse.bdf` | Wingbox structural model (coarse mesh) | None |
+| `uCRM-9_aero_forces_1.0g_coarse.bdf` | Aerodynamic forces at 1 g (coarse mesh) | None |
 
-**Original Dataset**: [uCRM: undeflected Common Research Model](https://data.mendeley.com/datasets/gpk4zn73xn/1)
+## Source and attribution
 
-**Citation**: Brooks TR, Kenway GKW, Martins JRRA. Benchmark Aerostructural Models for the Study of Transonic Aircraft Wings. AIAA Journal. 2018;56(7):2840-2855.
+**Original dataset**: Brooks, T. R., Kenway, G. K. W., Martins, J. R. R. A., *uCRM: undeflected Common Research Model*, Mendeley Data, V1, <https://data.mendeley.com/datasets/gpk4zn73xn/1>, DOI [10.17632/gpk4zn73xn.1](https://doi.org/10.17632/gpk4zn73xn.1).
 
-**Usage**: These files are used under academic fair use for research purposes. The complete dataset contains additional files and documentation available at the Mendeley Data repository.
+**License**: Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+**Citation**: Brooks, T. R., Kenway, G. K. W., and Martins, J. R. R. A., "Benchmark Aerostructural Models for the Study of Transonic Aircraft Wings," *AIAA Journal*, Vol. 56, No. 7, 2018, pp. 2840–2855, DOI [10.2514/1.J056603](https://doi.org/10.2514/1.J056603).
+
+The complete dataset, with finer meshes and documentation, is available from the Mendeley Data repository.

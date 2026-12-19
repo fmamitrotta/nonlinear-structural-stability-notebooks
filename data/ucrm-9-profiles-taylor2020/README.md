@@ -16,4 +16,4 @@ This directory contains 21 airfoil profile coordinate files from the Taylor-Huns
 
 **License**: Creative Commons Attribution 4.0 License
 
-**Usage**: Profile coordinate files used under CC BY 4.0 license for academic research purposes. Complete dataset with additional aerodynamic coefficient data available at the original source.
+**Changes**: the profile files are copied without modification; only the folder was renamed (originally `DATA_Taylor_20201201_ALL`). The complete dataset, with additional aerodynamic coefficient data, is available at the original source.
