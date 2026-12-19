@@ -1,0 +1,45 @@
+# Environment for the Simple Transonic Wing notebooks (phd-log/25, papers/2025-scitech-stw-aeroelastic,
+# presentations/SciTech2025, collaborations/stw-nastran-vs-cuf). Linux or WSL, MSC Nastran.
+# Exact versions: environment-stw-lock.yml (linux-64).
+#
+#   conda env create -f environment-stw.yml
+#   conda activate aeroelastic-opt-benchmark
+#   # pyNastran development version with local fixes (see patches/README.md):
+#   git clone https://github.com/SteveDoyle2/pyNastran.git && cd pyNastran
+#   git checkout c3f27a904c2d1ad71f496379bd1fce7040653f99
+#   git apply <this repository>/patches/pyNastran-c3f27a904-local-fixes.patch
+#   pip install -e .
+#   # pyLayout (MDO Lab, non-public, version 1.1.2) must be installed separately.
+name: aeroelastic-opt-benchmark
+channels:
+  - defaults
+dependencies:
+  - python=3.10.15
+  - numpy=1.26.4
+  - scipy=1.14.1
+  - matplotlib=3.9.2
+  - pandas=1.5.3
+  - h5py=3.7.0
+  - vtk=9.0.3
+  - pyqt=5.15.10
+  - qt
+  - qtpy=2.4.1
+  - openmdao=3.35.0
+  - mpi4py=4.0.1
+  - ipykernel
+  - ipympl=0.9.3
+  - ipywidgets
+  - ipython
+  - imageio<3
+  - pygments
+  - graphviz
+  - colorama
+  - pip
+  - pip:
+      - ambiance==1.3.1
+      - mdolab-baseclasses==1.8.0
+      - mphys==1.3.0
+      - pygeo==1.14.0
+      - pyspline==1.5.2
+      - tol-colors==1.2.1
+      - -e .

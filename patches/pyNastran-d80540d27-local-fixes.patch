@@ -1,0 +1,26 @@
+diff --git a/pyNastran/f06/parse_trim.py b/pyNastran/f06/parse_trim.py
+index 696ebe755..2a749b45b 100644
+--- a/pyNastran/f06/parse_trim.py
++++ b/pyNastran/f06/parse_trim.py
+@@ -599,7 +599,7 @@ def _split_trim_variable(line: str) -> tuple[int, str, str, str, float, str]:
+     ux = float(ux_str)
+     assert Type in {'RIGID BODY', 'CONTROL SURFACE'}, Type
+     assert trim_status in {'FIXED', 'FREE', 'LINKED'}, trim_status
+-    assert ux_unit in {'', 'LOAD FACTOR', 'RADIANS', 'NONDIMEN. RATE', 'RAD/S/S PER G'}, ux_unit
++    assert ux_unit in {'', 'LOAD FACTOR', 'RADIANS', 'NONDIMEN. RATE', 'RAD/S/S PER G', 'LENGTH/S/S', 'RADIANS/S/S'}, ux_unit
+ 
+     return int_id, name, Type, trim_status, ux, ux_unit
+ 
+diff --git a/pyNastran/op2/tables/geom/geom2.py b/pyNastran/op2/tables/geom/geom2.py
+index 8c8736464..40e359c6e 100644
+--- a/pyNastran/op2/tables/geom/geom2.py
++++ b/pyNastran/op2/tables/geom/geom2.py
+@@ -3395,7 +3395,7 @@ class GEOM2:
+                 f'minus1_mcid={minus1_mcid} -> theta_mcid={theta_mcid}')
+             #print(msg)
+             #assert theta == 0, msg
+-            assert zoffs == 0, msg
++            # assert zoffs == 0, msg
+             assert blank == 0, msg
+             assert tflag == 0, msg
+ 

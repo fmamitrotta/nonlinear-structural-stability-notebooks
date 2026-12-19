@@ -1,0 +1,51 @@
+diff --git a/pyNastran/f06/parse_trim.py b/pyNastran/f06/parse_trim.py
+index 61dc42ee8..f3ce42710 100644
+--- a/pyNastran/f06/parse_trim.py
++++ b/pyNastran/f06/parse_trim.py
+@@ -456,7 +456,7 @@ def _read_structural_monitor_point_integrated_loads(f06_file: TextIO,
+         all_coeffs.append(coeffs)
+     all_coeffs_stacked = np.stack(all_coeffs, axis=0)
+     nrows = len(names)
+-    assert all_coeffs_stacked.shape == (nrows, 6, 5), all_coeffs_stacked.shape
++    # assert all_coeffs_stacked.shape == (nrows, 6, 5), all_coeffs_stacked.shape  # is this needed?
+ 
+     names_array = np.array(names)
+     comps_array = np.array(comps)
+@@ -561,6 +561,7 @@ def _read_aeroelastic_trim_variables(f06_file: TextIO,
+     trim_variables[name] = (idi, Type, trim_status, ux, ux_unit)
+ 
+     line_end, iend, seek1 = _skip_to_page_stamp_and_rewind(f06_file, line, i, nlines_max)
++    i += 1
+ 
+     while i < iend:
+         line = f06_file.readline()
+@@ -571,6 +572,7 @@ def _read_aeroelastic_trim_variables(f06_file: TextIO,
+             continue
+         idi, name, Type, trim_status, ux, ux_unit = _split_trim_variable(line2)
+         trim_variables[name] = (idi, Type, trim_status, ux, ux_unit)
++        i += 1
+     trim_results.trim_variables[isubcase] = trim_variables
+     f06_file.seek(seek1)
+ 
+@@ -607,7 +609,7 @@ def _split_trim_variable(line: str) -> tuple[int, str, str, str, float, str]:
+     ux = float(ux_str)
+     assert Type in {'RIGID BODY', 'CONTROL SURFACE'}, Type
+     assert trim_status in {'FIXED', 'FREE', 'LINKED'}, trim_status
+-    assert ux_unit in {'', 'LOAD FACTOR', 'RADIANS', 'NONDIMEN. RATE', 'RAD/S/S PER G'}, ux_unit
++    assert ux_unit in {'', 'LOAD FACTOR', 'RADIANS', 'NONDIMEN. RATE', 'RAD/S/S PER G', 'LENGTH/S/S', 'RADIANS/S/S'}, ux_unit
+ 
+     return int_id, name, Type, trim_status, ux, ux_unit
+ 
+diff --git a/pyNastran/op2/tables/geom/geom2.py b/pyNastran/op2/tables/geom/geom2.py
+index da38b7dfd..35cf74fd9 100644
+--- a/pyNastran/op2/tables/geom/geom2.py
++++ b/pyNastran/op2/tables/geom/geom2.py
+@@ -3395,7 +3395,7 @@ class GEOM2:
+                 f'minus1_mcid={minus1_mcid} -> theta_mcid={theta_mcid}')
+             #print(msg)
+             #assert theta == 0, msg
+-            assert zoffs == 0, msg
++            #assert zoffs == 0, msg
+             assert blank == 0, msg
+             assert tflag == 0, msg
+ 

@@ -1,0 +1,118 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it using the preferred citation below."
+type: software
+title: "Nonlinear Structural Stability Notebooks"
+abstract: >-
+  Jupyter notebooks and the nlstab Python package developed during a PhD on
+  aeroelastic optimization with nonlinear structural stability constraints
+  at the University of Bristol, using MSC Nastran, pyNastran and OpenMDAO.
+authors:
+  - family-names: Mitrotta
+    given-names: Francesco Mario Antonio
+    orcid: "https://orcid.org/0000-0001-8753-0749"
+    affiliation: University of Bristol
+version: "1.0.0"
+license: BSD-3-Clause
+repository-code: "https://github.com/fmamitrotta/nonlinear-structural-stability-notebooks"
+keywords:
+  - nonlinear structural stability
+  - aeroelastic optimization
+  - wingbox
+  - MSC Nastran
+  - pyNastran
+  - OpenMDAO
+preferred-citation:
+  type: article
+  title: "Proof of concept of a nonlinear structural stability constraint for aeroelastic optimisation"
+  authors:
+    - family-names: Mitrotta
+      given-names: Francesco Mario Antonio
+      orcid: "https://orcid.org/0000-0001-8753-0749"
+    - family-names: Pirrera
+      given-names: Alberto
+    - family-names: Macquart
+      given-names: Terence
+    - family-names: Cooper
+      given-names: Jonathan E.
+    - family-names: Pereira do Prado
+      given-names: Alex
+    - family-names: Higino Cabral
+      given-names: Pedro
+  journal: "The Aeronautical Journal"
+  volume: 129
+  issue: 1335
+  start: 1237
+  end: 1264
+  year: 2025
+  doi: "10.1017/aer.2024.151"
+references:
+  - type: conference-paper
+    title: "Development of a Nonlinear Structural Stability Constraint for Aeroelastic Optimization"
+    authors:
+      - family-names: Mitrotta
+        given-names: Francesco Mario Antonio
+      - family-names: Pirrera
+        given-names: Alberto
+      - family-names: Macquart
+        given-names: Terence
+      - family-names: Cooper
+        given-names: Jonathan E.
+      - family-names: Pereira do Prado
+        given-names: Alex
+      - family-names: Higino Cabral
+        given-names: Pedro
+    conference:
+      name: "AIAA SciTech 2024 Forum"
+    year: 2024
+    doi: "10.2514/6.2024-2412"
+  - type: conference-paper
+    title: "Influence of Load Introduction Method on Wingbox Optimization with Nonlinear Structural Stability Constraints"
+    authors:
+      - family-names: Mitrotta
+        given-names: Francesco Mario Antonio
+      - family-names: Pirrera
+        given-names: Alberto
+      - family-names: Macquart
+        given-names: Terence
+      - family-names: Cooper
+        given-names: Jonathan E.
+      - family-names: Pereira do Prado
+        given-names: Alex
+      - family-names: Higino Cabral
+        given-names: Pedro
+    conference:
+      name: "International Forum on Aeroelasticity and Structural Dynamics (IFASD 2024)"
+    year: 2024
+    url: "https://conf.ifasd2024.nl/proceedings/documents/31.pdf"
+  - type: conference-paper
+    title: "Influence of Skin Curvature on Wingbox Optimization with Nonlinear Structural Stability Constraints"
+    authors:
+      - family-names: Mitrotta
+        given-names: Francesco Mario Antonio
+      - family-names: Pirrera
+        given-names: Alberto
+      - family-names: Macquart
+        given-names: Terence
+      - family-names: Cooper
+        given-names: Jonathan E.
+      - family-names: Pereira do Prado
+        given-names: Alex
+      - family-names: Higino Cabral
+        given-names: Pedro
+    conference:
+      name: "34th Congress of the International Council of the Aeronautical Sciences (ICAS 2024)"
+    year: 2024
+    url: "https://www.icas.org/icas_archive/icas2024/data/papers/icas2024_0114_paper.pdf"
+  - type: conference-paper
+    title: "Preliminary Aeroelastic Optimization of the Simple Transonic Wing with Nonlinear Structural Stability Constraints"
+    authors:
+      - family-names: Mitrotta
+        given-names: Francesco Mario Antonio
+      - family-names: Pirrera
+        given-names: Alberto
+      - family-names: Cooper
+        given-names: Jonathan E.
+    conference:
+      name: "AIAA SciTech 2025 Forum"
+    year: 2025
+    doi: "10.2514/6.2025-2811"
