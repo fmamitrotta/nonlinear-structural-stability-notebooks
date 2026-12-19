@@ -36,7 +36,7 @@ from pyNastran.bdf.bdf import BDF  # pyNastran BDF class
 from pyNastran.bdf.mesh_utils.mass_properties import (
     mass_properties,
 )  # pyNastran function to calculate mass properties
-from resources import pynastran_utils  # custom module to deal with pyNastran objects
+from nlstab import pynastran_utils  # custom module to deal with pyNastran objects
 import os  # import os module to interact with the operating system
 from pyNastran.op2.op2 import (
     OP2,

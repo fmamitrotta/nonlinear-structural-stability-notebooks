@@ -7,6 +7,12 @@ Baseline geometry definition
 @Author  :   Alasdair Christison Gray
 @Modified :   2024/12/12
 @ModifiedBy : Francesco Mario Antonio Mitrotta
+@Source  :   MDO Aeroelastic Benchmark, STW-Files (A. C. Gray, J. R. R. A. Martins)
+             https://github.com/MDOBenchmarks/MDOAeroelasticBenchmark/tree/main/STW-Files
+             upstream path geometry/wingGeometry.py, commit 53058aa6dfb2429a76bfb2dd180990fbc1608cae
+@License :   CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+@Note    :   Requires pyLayout, a non-public MDO Lab package that is not
+             redistributed here (available from the MDO Lab on request).
 @Description : This file contains all data required to define the geometry of the OML and wingbox for the MACH tutorial wing. Any code that works with the geometry of the wing should import this file and use the data contained within.
 @Modifications : Added utility functions to calculate the mean aerodynamic chord of a trapezoidal wing, to generate a layout object for the TSW wingbox model, and to create a base bdf input file. Also added cross-sectional and material properties for the wingbox model.
 """
@@ -26,6 +32,8 @@ from pylayout import pyLayout
 from typing import Tuple
 from pylayout.pyLayout import Layout
 from pyNastran.bdf.bdf import BDF
+
+from nlstab.paths import STW_DATA_DIR
 
 
 # ======================================================================
@@ -346,9 +354,7 @@ def create_layout(target_length: float, element_order: int = 2) -> Layout:
     # ==============================================================================
     # Get surface definition to use for projections
     surface_filename = "wing.igs"  # debug
-    surface_filepath = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), surface_filename
-    )
+    surface_filepath = os.path.join(STW_DATA_DIR, surface_filename)
     geo = pyGeo("iges", fileName=surface_filepath)
 
     # Initialize pyLayout
@@ -409,8 +415,7 @@ def create_base_bdf(
     layout = create_layout(target_length, element_order)
 
     # Write bdf file
-    directory_path = os.path.dirname(os.path.abspath(__file__))
-    bdf_filepath = os.path.join(directory_path, "stw_wingbox.bdf")
+    bdf_filepath = os.path.join(STW_DATA_DIR, "stw_wingbox.bdf")
     layout.finalize(bdf_filepath)
 
     # Create an instance of the BDF class without debug or info messages

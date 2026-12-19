@@ -3,12 +3,12 @@ import numpy as np
 import openmdao.api as om
 from pyNastran.bdf.bdf import BDF
 from pyNastran.op2.op2 import read_op2
-from resources import pynastran_utils
+from nlstab import pynastran_utils
 import os
 from pyNastran.bdf.mesh_utils.mass_properties import mass_properties  # pyNastran function to calculate mass properties
 from mpi4py import MPI  # import MPI module from mpi4py library
 from mphys import Builder  # import Builder class from mphys library
-from resources.optimization_utils import compute_ks_function  # function to compute KS function
+from nlstab.optimization_utils import compute_ks_function  # function to compute KS function
 from mphys.mask_converter import MaskedConverter, MaskedVariableDescription  # import MaskedConverter and MaskedVariableDescription classes from mphys library
 
 

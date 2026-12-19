@@ -5,7 +5,7 @@ STW Nastran-vs-CUF comparison notebooks.
 Import this module at the top of each comparison notebook to avoid
 repeating boilerplate code:
 
-    from resources import stw_comparison_utils as cu
+    from nlstab.stw import nastran_vs_cuf_utils as cu
     cu.configure_plotting()
     stw_bdf, stw_layout = cu.create_stw_model()
 """
@@ -17,9 +17,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-from resources import plot_utils
-from resources import pynastran_utils
-from resources.STW import wingGeometry
+from nlstab import plot_utils
+from nlstab import pynastran_utils
+from nlstab.stw import wingGeometry
+from nlstab.paths import ANALYSES_DIR
 
 
 # ── Analysis Nastran IDs ──────────────────────────────────────────────────────
@@ -33,14 +34,10 @@ UPPER_EIGENVALUE = 1e5   # upper bound for the Lanczos solver [N/m]
 
 # ── Analysis directory ────────────────────────────────────────────────────────
 
-# Anchor the analysis directory to this file's location (notebooks/resources/)
-# so the path is correct regardless of where Jupyter was started from.
-_STW_DIR = os.path.dirname(os.path.abspath(__file__))  # notebooks/resources/STW/
-_RESOURCES_DIR = os.path.dirname(_STW_DIR)  # notebooks/resources/
-_NOTEBOOKS_ROOT = os.path.dirname(_RESOURCES_DIR)  # notebooks/
-
+# Analysis files are written to the repository-level analyses/ folder, so the
+# path is correct regardless of where Jupyter was started from.
 ANALYSIS_DIRECTORY_PATH = os.path.join(
-    _NOTEBOOKS_ROOT, "analyses", "Simple_Transonic_Wing_Nastran_vs_CUF"
+    ANALYSES_DIR, "Simple_Transonic_Wing_Nastran_vs_CUF"
 )
 
 # ── Figure geometry ───────────────────────────────────────────────────────────

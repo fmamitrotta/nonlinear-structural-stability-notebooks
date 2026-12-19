@@ -35,9 +35,9 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from mphys import Multipoint
 import openmdao.api as om
-from resources.NastranBuilder import NastranBuilder
+from nlstab.nastran_builder import NastranBuilder
 from mphys.scenario_structural import ScenarioStructural
-from resources.STW import wingGeometry
+from nlstab.stw import wingGeometry
 
 
 def find_element_ids(layout, part_names):

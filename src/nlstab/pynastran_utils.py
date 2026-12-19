@@ -42,7 +42,7 @@ import subprocess
 
 # Constant variables
 NASTRAN_PATH = r"C:\Program Files\MSC.Software\MSC_Nastran\2021.4\bin\nastran.exe"  # path to nastran executable - change to your path
-RESOURCES_PATH = os.path.dirname(os.path.abspath(__file__))  # set resources folder path
+DMAP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dmap")  # folder with DMAP files
 
 
 def run_analysis(
@@ -865,13 +865,13 @@ def run_nonlinear_buckling_method(
     )  # add EIGRL id to case control
 
     # Include DMAP to calculate eigenvalues of tangent stiffness matrix
-    relative_path_to_resources = os.path.relpath(
-        RESOURCES_PATH, analysis_directory_path
-    )  # relative path to resources folder
+    relative_path_to_dmap_dir = os.path.relpath(
+        DMAP_DIR, analysis_directory_path
+    )  # relative path to DMAP folder
     if calculate_tangent_stiffness_matrix_eigenvalues:
         bdf.executive_control_lines[1:1] = [
             "include '"
-            + os.path.join(relative_path_to_resources, "kllrh_eigenvalues_buckle.dmap")
+            + os.path.join(relative_path_to_dmap_dir, "kllrh_eigenvalues_buckle.dmap")
             + "'"
         ]
         bdf.add_param("BMODES", [no_eigenvalues])
@@ -984,11 +984,11 @@ def set_up_sol_106_with_kllrh_eigenvalues(
         )
 
     # Include DMAP file in the bdf input
-    relative_path_to_resources = os.path.relpath(
-        RESOURCES_PATH, analysis_directory_path
+    relative_path_to_dmap_dir = os.path.relpath(
+        DMAP_DIR, analysis_directory_path
     )
     bdf.executive_control_lines.insert(
-        -1, "include '" + os.path.join(relative_path_to_resources, dmap_filename) + "'"
+        -1, "include '" + os.path.join(relative_path_to_dmap_dir, dmap_filename) + "'"
     )
 
     # Define parameters to calculate lowest eigenvalues of tangent stiffness

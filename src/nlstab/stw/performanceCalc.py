@@ -5,6 +5,11 @@ Basic aircraft mission performance calculations
 @File    :   performanceCalc.py
 @Date    :   2023/04/26
 @Author  :   Alasdair Christison Gray
+@Source  :   MDO Aeroelastic Benchmark, STW-Files (A. C. Gray, J. R. R. A. Martins)
+             https://github.com/MDOBenchmarks/MDOAeroelasticBenchmark/tree/main/STW-Files
+             upstream path performanceCalc.py, commit 53058aa6dfb2429a76bfb2dd180990fbc1608cae
+@License :   CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+@Changes :   None (verbatim copy of the upstream file).
 @Description :
 """
 
