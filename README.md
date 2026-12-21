@@ -6,8 +6,8 @@ Research material developed during my PhD at the University of Bristol on **aero
 
 | Folder | Content |
 |---|---|
-| [`notebooks/phd-log/`](notebooks/phd-log) | Numbered notebooks (00–25) following the progression of the research, plus [`side-studies/`](notebooks/phd-log/side-studies) |
-| [`notebooks/papers/`](notebooks/papers) | One folder per publication, with the notebook reproducing its figures and a README with citation and requirements |
+| [`notebooks/phd-log/`](notebooks/phd-log) | Numbered notebooks (00–24) following the progression of the research, plus [`side-studies/`](notebooks/phd-log/side-studies) |
+| [`notebooks/papers/`](notebooks/papers) | One folder per publication, with its notebook and a README with citation and requirements |
 | [`notebooks/thesis/`](notebooks/thesis) | Notebooks reproducing the figures of the thesis, one folder per chapter |
 | [`notebooks/presentations/`](notebooks/presentations) | Notebooks producing the figures of conference talks and of the viva |
 | [`notebooks/collaborations/`](notebooks/collaborations) | Comparison of Nastran and CUF results for the Simple Transonic Wing |
@@ -25,7 +25,7 @@ The notebooks were run in two conda environments:
 | Environment | File | Used for |
 |---|---|---|
 | `phd-notebooks` (Windows) | [environment.yml](environment.yml) | PhD log, thesis, 2023–2024 papers, presentations up to 2024 |
-| `aeroelastic-opt-benchmark` (Linux/WSL) | [environment-stw.yml](environment-stw.yml) | Simple Transonic Wing notebooks: `phd-log/25`, `papers/2025-scitech-stw-aeroelastic`, `presentations/SciTech2025_Presentation`, `collaborations/stw-nastran-vs-cuf` |
+| `aeroelastic-opt-benchmark` (Linux/WSL) | [environment-stw.yml](environment-stw.yml) | Simple Transonic Wing notebooks: `papers/2025-scitech-stw-aeroelastic`, `phd-log/side-studies/Semi-Aeroelastic_Optimization_of_the_Simple_Transonic_Wing`, `presentations/SciTech2025_Presentation`, `collaborations/stw-nastran-vs-cuf` |
 
 ```bash
 git clone https://github.com/fmamitrotta/nonlinear-structural-stability-notebooks.git
@@ -67,9 +67,8 @@ To run Nastran analyses you need MSC Nastran and to set `NASTRAN_PATH` in [`src/
 22. [Optimization of the CRM-like Box Beam with Curved Skin](https://nbviewer.org/github/fmamitrotta/nonlinear-structural-stability-notebooks/blob/main/notebooks/phd-log/22_Optimization_of_the_CRM-like_Box_Beam_with_Curved_Skin.ipynb)
 23. [Optimization of the CRM-like Box Beam under Combined Bending and Torsional Load](https://nbviewer.org/github/fmamitrotta/nonlinear-structural-stability-notebooks/blob/main/notebooks/phd-log/23_Optimization_of_the_CRM-like_Box_Beam_under_Combined_Bending_and_Torsional_Load.ipynb)
 24. [Optimization of the CRM-like Box Beam under an Aerodynamic Load](https://nbviewer.org/github/fmamitrotta/nonlinear-structural-stability-notebooks/blob/main/notebooks/phd-log/24_Optimization_of_the_CRM-like_Box_Beam_under_an_Aerodynamic_Load.ipynb)
-25. [Semi-Aeroelastic Optimization of the Simple Transonic Wing](https://nbviewer.org/github/fmamitrotta/nonlinear-structural-stability-notebooks/blob/main/notebooks/phd-log/25_Semi-Aeroelastic_Optimization_of_the_Simple_Transonic_Wing.ipynb)
 
-Exploratory studies that did not enter the main sequence are in [`notebooks/phd-log/side-studies/`](notebooks/phd-log/side-studies).
+Exploratory studies that did not enter the main sequence are in [`notebooks/phd-log/side-studies/`](notebooks/phd-log/side-studies). They include the [post-paper semi-aeroelastic optimization of the Simple Transonic Wing](notebooks/phd-log/side-studies/Semi-Aeroelastic_Optimization_of_the_Simple_Transonic_Wing.ipynb), developed after leaving Bristol and not part of the thesis.
 
 ### Papers
 
