@@ -1,4 +1,4 @@
-# Environment for the Simple Transonic Wing notebooks (papers/2025-scitech-stw-aeroelastic, phd-log/side-studies/Semi-Aeroelastic_...,
+# Environment for the Simple Transonic Wing notebooks (papers/2025-scitech-stw-aeroelastic, phd-log/side-studies/Analysis_of_the_Simple_Transonic_Wing_...,
 # presentations/SciTech2025, collaborations/stw-nastran-vs-cuf). Linux or WSL, MSC Nastran.
 # Exact versions: environment-stw-lock.yml (linux-64).
 #

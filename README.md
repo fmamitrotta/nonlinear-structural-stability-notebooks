@@ -25,7 +25,7 @@ The notebooks were run in two conda environments:
 | Environment | File | Used for |
 |---|---|---|
 | `phd-notebooks` (Windows) | [environment.yml](environment.yml) | PhD log, thesis, 2023–2024 papers, presentations up to 2024 |
-| `aeroelastic-opt-benchmark` (Linux/WSL) | [environment-stw.yml](environment-stw.yml) | Simple Transonic Wing notebooks: `papers/2025-scitech-stw-aeroelastic`, `phd-log/side-studies/Semi-Aeroelastic_Optimization_of_the_Simple_Transonic_Wing`, `presentations/SciTech2025_Presentation`, `collaborations/stw-nastran-vs-cuf` |
+| `aeroelastic-opt-benchmark` (Linux/WSL) | [environment-stw.yml](environment-stw.yml) | Simple Transonic Wing notebooks: `papers/2025-scitech-stw-aeroelastic`, `phd-log/side-studies/Analysis_of_the_Simple_Transonic_Wing_with_Gravity_Preload_and_Load-Factor-Scaled_Inertia`, `presentations/SciTech2025_Presentation`, `collaborations/stw-nastran-vs-cuf` |
 
 ```bash
 git clone https://github.com/fmamitrotta/nonlinear-structural-stability-notebooks.git
@@ -68,7 +68,7 @@ To run Nastran analyses you need MSC Nastran and to set `NASTRAN_PATH` in [`src/
 23. [Optimization of the CRM-like Box Beam under Combined Bending and Torsional Load](https://nbviewer.org/github/fmamitrotta/nonlinear-structural-stability-notebooks/blob/main/notebooks/phd-log/23_Optimization_of_the_CRM-like_Box_Beam_under_Combined_Bending_and_Torsional_Load.ipynb)
 24. [Optimization of the CRM-like Box Beam under an Aerodynamic Load](https://nbviewer.org/github/fmamitrotta/nonlinear-structural-stability-notebooks/blob/main/notebooks/phd-log/24_Optimization_of_the_CRM-like_Box_Beam_under_an_Aerodynamic_Load.ipynb)
 
-Exploratory studies that did not enter the main sequence are in [`notebooks/phd-log/side-studies/`](notebooks/phd-log/side-studies). They include the [post-paper semi-aeroelastic optimization of the Simple Transonic Wing](notebooks/phd-log/side-studies/Semi-Aeroelastic_Optimization_of_the_Simple_Transonic_Wing.ipynb), developed after leaving Bristol and not part of the thesis.
+Exploratory studies that did not enter the main sequence are in [`notebooks/phd-log/side-studies/`](notebooks/phd-log/side-studies). They include the [post-paper analysis of the Simple Transonic Wing with gravity preload and load-factor-scaled inertia](notebooks/phd-log/side-studies/Analysis_of_the_Simple_Transonic_Wing_with_Gravity_Preload_and_Load-Factor-Scaled_Inertia.ipynb), developed after leaving Bristol and not part of the thesis. It checks a linearly optimized wingbox with a nonlinear analysis and finds it stable up to the target load; the nonlinear optimization was never run.
 
 ### Papers
 
